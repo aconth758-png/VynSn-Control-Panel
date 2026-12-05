@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>VynSn Control</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="shell">
+<header><div class="brand"><div class="logo">V</div><div><b>VynSn Control</b><small>MODULE MANAGEMENT SYSTEM</small></div></div><span class="pill">ADMIN CONSOLE</span></header>
+<section id="login" class="panel login"><p class="eyebrow">SECURE ACCESS</p><h1>Admin Login</h1><p class="muted">Masuk untuk mengelola module VynSn.</p><form id="loginForm"><label>Username<input name="username" value="admin" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>LOGIN</button><p id="loginError" class="error"></p></form></section>
+<section id="app" hidden>
+<div class="topline"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div><button id="logout" class="ghost">Logout</button></div>
+<div class="stats"><article class="stat"><small>MODULES</small><strong id="countModules">0</strong><span>Terdaftar</span></article><article class="stat"><small>ACTIVE</small><strong id="countActive">0</strong><span>Module aktif</span></article></div>
+<div class="grid">
+<section class="panel"><p class="eyebrow">UPLOAD & ENCODE</p><h2>Tambah module</h2><form id="uploadForm">
+<label>Nama module<input name="name" placeholder="VSEN-V1" required maxlength="60"></label><label>Versi<input name="version" value="1.0.0" required></label>
+<label>File script (.sh)<input name="file" type="file" accept=".sh,text/plain" required></label>
+<div class="twocol"><label>Batas penggunaan URL<input name="max_uses" type="number" min="1" max="100000" value="1"></label><label>Masa berlaku (jam)<input name="expiry_hours" type="number" min="0" max="87600" value="0"><small>0 = tanpa kedaluwarsa</small></label></div>
+<label class="check"><input name="delete_after_decode" type="checkbox"> Hapus payload & matikan module setelah link diambil (bukan bukti decode perangkat)</label>
+<button>UPLOAD & ENCODE</button><p id="uploadMsg" class="muted"></p><div id="urlResult" hidden class="urlbox"><b>URL module</b><code id="generatedUrl"></code><button type="button" id="copyUrl" class="secondary">COPY URL</button></div>
+</form></section>
+<section class="panel"><p class="eyebrow">MODULE MANAGER</p><h2>Daftar module</h2><div id="modules" class="moduleList"><p class="muted">Memuat...</p></div></section></div>
+<section class="panel"><p class="eyebrow">ACTIVITY</p><h2>Riwayat aktivitas</h2><div id="events" class="events"></div></section>
+<footer>VynSn Control · Cloudflare Worker · Obfuscation bukan enkripsi.</footer>
+</section></main><script src="/app.js"></script></body></html>
